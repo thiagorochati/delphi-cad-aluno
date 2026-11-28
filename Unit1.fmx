@@ -337,7 +337,7 @@ object Form1: TForm1
           TextPrompt = 'Digite o email do aluno'
         end
       end
-      object Rectangle8: TRectangle
+      object RecGravarAluno: TRectangle
         Align = Bottom
         Fill.Color = xFF028263
         Margins.Left = 5.00000000000000000
@@ -352,7 +352,7 @@ object Form1: TForm1
         Stroke.Kind = None
         XRadius = 10.00000000000000000
         YRadius = 10.00000000000000000
-        OnClick = Rectangle8Click
+        OnClick = RecGravarAlunoClick
         object Label6: TLabel
           StyledSettings = [Family]
           Position.X = 136.00000000000000000
@@ -410,7 +410,7 @@ object Form1: TForm1
   end
   object ActionList1: TActionList
     Left = 336
-    Top = 380
+    Top = 340
     object MudaAba: TChangeTabAction
       Category = 'Tab'
     end

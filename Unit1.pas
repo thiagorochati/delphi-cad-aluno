@@ -39,23 +39,26 @@ type
     Rectangle7: TRectangle;
     Label5: TLabel;
     EditEmail: TEdit;
-    Rectangle8: TRectangle;
+    RecGravarAluno: TRectangle;
     Label6: TLabel;
     FDConnection: TFDConnection;
     Rectangle9: TRectangle;
     Label7: TLabel;
     EditRM: TEdit;
     QDados: TFDQuery;
-    procedure Image1Click(Sender: TObject);
     procedure Rectangle1Click(Sender: TObject);
     procedure Image4Click(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FDConnectionAfterConnect(Sender: TObject);
-    procedure Rectangle8Click(Sender: TObject);
+    procedure RecGravarAlunoClick(Sender: TObject);
+    procedure Image1Click(Sender: TObject);
   private
     { Private declarations }
+    procedure AtualizaAluno; //Ctrl + Shift + C
   public
     { Public declarations }
+    procedure ExcluirAluno(Codigo: integer);
+    procedure AlterarAluno(Codigo: integer);
   end;
 
 var
@@ -67,27 +70,25 @@ implementation
 
 uses UFrameAluno;
 
-procedure TForm1.FDConnectionAfterConnect(Sender: TObject);
+procedure TForm1.AlterarAluno(Codigo: integer);
 begin
-  var Aux : String;
+  QDados.Close;
+  QDados.SQL.Clear;
+  QDados.SQL.Add('SELECT * FROM ALUNO WHERE ID_ALUNO =:CODIGO');
+  QDados.ParamByName('CODIGO').Value := Codigo;
+  QDados.Open;
 
-  Aux := 'CREATE TABLE IF NOT EXISTS ALUNO (' +
-         ' ID_ALUNO INTEGER,' +
-         ' NOME TEXT,' +
-         ' EMAIL TEXT, ' +
-         ' RM TEXT, ' +
-         ' PRIMARY KEY (ID_ALUNO) )';
+  EditRM.Text    := QDados.FieldByName('RM').AsString;
+  EditNome.Text  := QDados.FieldByName('NOME').AsString;
+  EditEmail.Text := QDados.FieldByName('EMAIL').AsString;
 
-  FDConnection.ExecSQL(Aux);
+  RecGravarAluno.Tag := Codigo;
+
+  MudaAba.Tab := TabItem2;
+  MudaAba.ExecuteTarget(self);
 end;
 
-procedure TForm1.FormShow(Sender: TObject);
-begin
-  FDConnection.Params.Values['Database'] := System.IOUtils.TPath.GetDocumentsPath +
-     '/BDAula.SQL';
-end;
-
-procedure TForm1.Image1Click(Sender: TObject);
+procedure TForm1.AtualizaAluno;
 var
   i : integer;
   Frame: TFrameAluno;
@@ -111,14 +112,51 @@ begin
     Frame.Label1.Text := QDados.FieldByName('NOME').AsString;
     Frame.Label2.Text := QDados.FieldByName('EMAIL').AsString;
 
+    Frame.ImgAlterar.Tag := QDados.FieldByName('ID_ALUNO').AsInteger;
+    Frame.ImgDeletar.Tag := QDados.FieldByName('ID_ALUNO').AsInteger;
+
     Frame.Align := TAlignLayout.Top;
     VertAluno.AddObject(Frame);
 
     QDados.Next;
   end;
   VertAluno.EndUpdate;
+end;
 
+procedure TForm1.ExcluirAluno(Codigo: integer);
+begin
+  QDados.Close;
+  QDados.SQL.Clear;
+  QDados.SQL.Add('DELETE FROM ALUNO WHERE ID_ALUNO =:CODIGO');
+  QDados.ParamByName('CODIGO').Value := Codigo;
+  QDados.ExecSQL;
 
+  AtualizaAluno;
+end;
+
+procedure TForm1.FDConnectionAfterConnect(Sender: TObject);
+begin
+  var Aux : String;
+
+  Aux := 'CREATE TABLE IF NOT EXISTS ALUNO (' +
+         ' ID_ALUNO INTEGER,' +
+         ' NOME TEXT,' +
+         ' EMAIL TEXT, ' +
+         ' RM TEXT, ' +
+         ' PRIMARY KEY (ID_ALUNO) )';
+
+  FDConnection.ExecSQL(Aux);
+end;
+
+procedure TForm1.FormShow(Sender: TObject);
+begin
+  FDConnection.Params.Values['Database'] := System.IOUtils.TPath.GetDocumentsPath +
+     '/BDAula.SQL';
+end;
+
+procedure TForm1.Image1Click(Sender: TObject);
+begin
+  AtualizaAluno;
 end;
 
 procedure TForm1.Image4Click(Sender: TObject);
@@ -129,27 +167,52 @@ end;
 
 procedure TForm1.Rectangle1Click(Sender: TObject);
 begin
+  RecGravarAluno.Tag := 0;
+
   MudaAba.Tab := TabItem2;
   MudaAba.ExecuteTarget(Self);
 end;
 
-procedure TForm1.Rectangle8Click(Sender: TObject);
+procedure TForm1.RecGravarAlunoClick(Sender: TObject);
 begin
   Var Aux : String;
 
-  Aux := 'INSERT INTO ALUNO (RM, NOME, EMAIL) VALUES (:RM, :NOME, :EMAIL)';
+  if RecGravarAluno.Tag = 0 then
+  begin
+    Aux := 'INSERT INTO ALUNO (RM, NOME, EMAIL) VALUES (:RM, :NOME, :EMAIL)';
 
-  QDados.Close;
-  QDados.SQL.Clear;
-  QDados.SQL.Add(Aux);
-  QDados.ParamByName('RM').Value    := EditRM.Text;
-  QDados.ParamByName('NOME').Value  := EditNome.Text;
-  QDados.ParamByName('EMAIL').Value := EditEmail.Text;
-  QDados.ExecSQL;
+    QDados.Close;
+    QDados.SQL.Clear;
+    QDados.SQL.Add(Aux);
+    QDados.ParamByName('RM').Value    := EditRM.Text;
+    QDados.ParamByName('NOME').Value  := EditNome.Text;
+    QDados.ParamByName('EMAIL').Value := EditEmail.Text;
+    QDados.ExecSQL;
 
-  EditRM.Text    := '';
-  EditNome.Text  := '';
-  EditEmail.Text := '';
+    EditRM.Text    := '';
+    EditNome.Text  := '';
+    EditEmail.Text := '';
+  end
+  else
+  begin
+    Aux := 'UPDATE ALUNO SET' +
+           ' RM =:RM,' +
+           ' NOME =:NOME, ' +
+           ' EMAIL =:EMAIL' +
+           ' WHERE ID_ALUNO =:CODIGO';
+    QDados.Close;
+    QDados.SQL.Clear;
+    QDados.SQL.Add(Aux);
+    QDados.ParamByName('RM').Value    := EditRM.Text;
+    QDados.ParamByName('NOME').Value  := EditNome.Text;
+    QDados.ParamByName('EMAIL').Value := EditEmail.Text;
+    QDados.ParamByName('CODIGO').Value := RecGravarAluno.Tag;
+    QDados.ExecSQL;
+
+    AtualizaAluno;
+    MudaAba.Tab := TabItem1;
+    MudaAba.ExecuteTarget(Self);
+  end;
 end;
 
 end.

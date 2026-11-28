@@ -13,8 +13,9 @@ type
     Label1: TLabel;
     Label2: TLabel;
     Image1: TImage;
-    Image2: TImage;
-    Image3: TImage;
+    ImgAlterar: TImage;
+    ImgDeletar: TImage;
+    procedure ImgDeletarClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -24,5 +25,12 @@ type
 implementation
 
 {$R *.fmx}
+
+uses Unit1;
+
+procedure TFrameAluno.ImgDeletarClick(Sender: TObject);
+begin
+  Form1.ExcluirAluno(ImgDeletar.Tag);
+end;
 
 end.
