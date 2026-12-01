@@ -262,7 +262,7 @@ object Form1: TForm1
         Margins.Top = 15.00000000000000000
         Margins.Right = 15.00000000000000000
         Position.X = 15.00000000000000000
-        Position.Y = 130.00000000000000000
+        Position.Y = 161.00000000000000000
         Size.Width = 373.00000000000000000
         Size.Height = 50.00000000000000000
         Size.PlatformDefault = False
@@ -303,7 +303,7 @@ object Form1: TForm1
         Margins.Top = 15.00000000000000000
         Margins.Right = 15.00000000000000000
         Position.X = 15.00000000000000000
-        Position.Y = 195.00000000000000000
+        Position.Y = 226.00000000000000000
         Size.Width = 373.00000000000000000
         Size.Height = 50.00000000000000000
         Size.PlatformDefault = False
@@ -372,7 +372,7 @@ object Form1: TForm1
         Margins.Top = 15.00000000000000000
         Margins.Right = 15.00000000000000000
         Position.X = 15.00000000000000000
-        Position.Y = 65.00000000000000000
+        Position.Y = 96.00000000000000000
         Size.Width = 373.00000000000000000
         Size.Height = 50.00000000000000000
         Size.PlatformDefault = False
@@ -406,6 +406,55 @@ object Form1: TForm1
           TextPrompt = 'Digite o RM do aluno'
         end
       end
+      object RecInfo: TRectangle
+        Align = Top
+        Fill.Color = xFFE1FBBD
+        Position.Y = 50.00000000000000000
+        Size.Width = 403.00000000000000000
+        Size.Height = 31.00000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object Label8: TLabel
+          StyledSettings = [Family, Size, Style]
+          Position.X = 13.00000000000000000
+          Position.Y = 8.00000000000000000
+          Size.Width = 198.00000000000000000
+          Size.Height = 17.00000000000000000
+          Size.PlatformDefault = False
+          TextSettings.FontColor = xFF036709
+          Text = 'Aluno inserido com sucesso !!!'
+          TabOrder = 0
+        end
+        object Image3: TImage
+          MultiResBitmap.Height = 16
+          MultiResBitmap.Width = 16
+          MultiResBitmap = <
+            item
+              Width = 16
+              Height = 16
+              PNG = {
+                89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+                610000000473424954080808087C086488000000F149444154388DDD92314EC3
+                401045DF38C74114841398A3C4945114024D22B185D30445AC513A249B5B50BB
+                4981526024CE4181688062876683BCD15A490BBFDAFDFBE78D66B4F0BF94E483
+                FB24CF86DDEFD930999F97811746E4155825F96012814F8015AA2F6DBFD7BE68
+                DD6C243D7907B1929E7E69FDBCF6C563100B3273A6B241CB8E51C62005C814DC
+                E7F6EC4CB9D8CD460100C93CBB40B9F5A94B775D15D15C17E050F562A6EF6E41
+                66A08F20859CF5BFB56ED67B01ADE2A933E542EBE6C92F7619830400FF07EE40
+                AF9CA9965BDF433E406E24EDBF69DD6C7E6BC2FE7A0C8C9C79B0ECC87B2390A3
+                4376F387F403D70B5C29A015011A0000000049454E44AE426082}
+              FileName = 'C:\Users\Thiago\Downloads\close.png'
+            end>
+          Align = Right
+          Margins.Right = 10.00000000000000000
+          Position.X = 343.00000000000000000
+          Size.Width = 50.00000000000000000
+          Size.Height = 31.00000000000000000
+          Size.PlatformDefault = False
+          WrapMode = Center
+          OnClick = Image3Click
+        end
+      end
     end
   end
   object ActionList1: TActionList
@@ -426,5 +475,12 @@ object Form1: TForm1
     Connection = FDConnection
     Left = 120
     Top = 336
+  end
+  object TimerInfo: TTimer
+    Enabled = False
+    Interval = 2000
+    OnTimer = TimerInfoTimer
+    Left = 240
+    Top = 344
   end
 end

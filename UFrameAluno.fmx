@@ -104,6 +104,7 @@ object FrameAluno: TFrameAluno
       Size.Height = 31.00000000000000000
       Size.PlatformDefault = False
       WrapMode = Center
+      OnClick = ImgAlterarClick
     end
     object ImgDeletar: TImage
       MultiResBitmap.Height = 24

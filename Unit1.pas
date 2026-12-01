@@ -46,12 +46,18 @@ type
     Label7: TLabel;
     EditRM: TEdit;
     QDados: TFDQuery;
+    RecInfo: TRectangle;
+    Label8: TLabel;
+    Image3: TImage;
+    TimerInfo: TTimer;
     procedure Rectangle1Click(Sender: TObject);
     procedure Image4Click(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FDConnectionAfterConnect(Sender: TObject);
     procedure RecGravarAlunoClick(Sender: TObject);
     procedure Image1Click(Sender: TObject);
+    procedure TimerInfoTimer(Sender: TObject);
+    procedure Image3Click(Sender: TObject);
   private
     { Private declarations }
     procedure AtualizaAluno; //Ctrl + Shift + C
@@ -72,6 +78,8 @@ uses UFrameAluno;
 
 procedure TForm1.AlterarAluno(Codigo: integer);
 begin
+  RecInfo.Visible := False;
+
   QDados.Close;
   QDados.SQL.Clear;
   QDados.SQL.Add('SELECT * FROM ALUNO WHERE ID_ALUNO =:CODIGO');
@@ -152,11 +160,21 @@ procedure TForm1.FormShow(Sender: TObject);
 begin
   FDConnection.Params.Values['Database'] := System.IOUtils.TPath.GetDocumentsPath +
      '/BDAula.SQL';
+
+  AtualizaAluno;
+
+  TabControl1.ActiveTab := TabItem1;
+  TabControl1.TabPosition := TTabPosition.None;
 end;
 
 procedure TForm1.Image1Click(Sender: TObject);
 begin
   AtualizaAluno;
+end;
+
+procedure TForm1.Image3Click(Sender: TObject);
+begin
+  RecInfo.Visible := False;
 end;
 
 procedure TForm1.Image4Click(Sender: TObject);
@@ -168,15 +186,23 @@ end;
 procedure TForm1.Rectangle1Click(Sender: TObject);
 begin
   RecGravarAluno.Tag := 0;
+  RecInfo.Visible := False; //Deixo invisivel
 
   MudaAba.Tab := TabItem2;
   MudaAba.ExecuteTarget(Self);
+end;
+
+procedure TForm1.TimerInfoTimer(Sender: TObject);
+begin
+  RecInfo.Visible   := False;
+  TimerInfo.Enabled := False;
 end;
 
 procedure TForm1.RecGravarAlunoClick(Sender: TObject);
 begin
   Var Aux : String;
 
+  //Estamos inserindo
   if RecGravarAluno.Tag = 0 then
   begin
     Aux := 'INSERT INTO ALUNO (RM, NOME, EMAIL) VALUES (:RM, :NOME, :EMAIL)';
@@ -189,9 +215,8 @@ begin
     QDados.ParamByName('EMAIL').Value := EditEmail.Text;
     QDados.ExecSQL;
 
-    EditRM.Text    := '';
-    EditNome.Text  := '';
-    EditEmail.Text := '';
+    RecInfo.Visible   := True; //Deixo visivel
+    TimerInfo.Enabled := True;
   end
   else
   begin
@@ -209,10 +234,14 @@ begin
     QDados.ParamByName('CODIGO').Value := RecGravarAluno.Tag;
     QDados.ExecSQL;
 
-    AtualizaAluno;
     MudaAba.Tab := TabItem1;
     MudaAba.ExecuteTarget(Self);
   end;
+
+  AtualizaAluno;
+  EditRM.Text    := '';
+  EditNome.Text  := '';
+  EditEmail.Text := '';
 end;
 
 end.
